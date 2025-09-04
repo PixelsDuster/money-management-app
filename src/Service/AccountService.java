@@ -44,7 +44,7 @@ public class AccountService {
             .ifPresent(account -> account.setName(name));
     }
 
-    public void modifyAccountBalance(String accountId, Double balance){
+    public void updatesAccountBalance(String accountId, Double balance){
         this.accountsList.stream()
             .filter(account -> account.getId().equals(accountId))
             .findFirst()
@@ -68,17 +68,6 @@ public class AccountService {
         return sum;
     }
 
-    public void deleteAccount(String accountId){
-        Iterator<Account> it = this.accountsList.iterator();
-        while(it.hasNext()){
-            Account currentAccount = it.next();
-            if(currentAccount.getId().equals(accountId)){
-                it.remove();
-                break;
-            }
-        }
-    }
-
     public void withdraw(String accountId, Double amount){
         this.accountsList.stream()
             .filter(account -> account.getId().equals(accountId))
@@ -91,6 +80,21 @@ public class AccountService {
             .filter(account -> account.getId().equals(accountId))
             .findFirst()
             .ifPresent(account -> account.setBalance(account.getBalance() + amount));
+    }
+
+    public void deleteAccount(String accountId){
+        Iterator<Account> it = this.accountsList.iterator();
+        while(it.hasNext()){
+            Account currentAccount = it.next();
+            if(currentAccount.getId().equals(accountId)){
+                it.remove();
+                break;
+            }
+        }
+    }
+
+    public void clear(){
+        this.accountsList.clear();
     }
     
 }

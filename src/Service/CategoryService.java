@@ -62,4 +62,8 @@ public class CategoryService {
             }
         }
     }
+
+    public void clear(){
+        this.categoryList.clear();
+    }
 }

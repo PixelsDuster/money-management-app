@@ -120,4 +120,8 @@ public class TransactionService {
         }
     }
 
+    public void clear(){
+        this.transactionList.clear();
+    }
+
 }
