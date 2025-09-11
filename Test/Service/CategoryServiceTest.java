@@ -18,6 +18,7 @@ public class CategoryServiceTest {
     @BeforeEach
     void init(){
         service = CategoryService.getInstance();
+        service.setPersistEnabled(false);
         service.clear();
         service.createCategory("Groceries", TransactionType.EXPENSE);
         categoryList = service.getCategoryList();

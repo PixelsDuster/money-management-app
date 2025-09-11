@@ -24,7 +24,9 @@ public class TransactionServiceTest {
     @BeforeAll
     void init0(){
         accountService = AccountService.getInstance();
+        accountService.setPersistEnabled(false);
         categoryService = CategoryService.getInstance();
+        categoryService.setPersistEnabled(false);
         accountService.createAccount("Salary", 1000.0);
         categoryService.createCategory("Groceries", TransactionType.EXPENSE);
     }
@@ -32,6 +34,7 @@ public class TransactionServiceTest {
     @BeforeEach
     void init(){
         service = TransactionService.getInstance();
+        service.setPersistEnabled(false);
         service.clear();
         categoryId = categoryService.getCategoryList().get(0).getId();
         accountId = accountService.getAccountList().get(0).getId();

@@ -17,6 +17,7 @@ public class AccountServiceTest {
     @BeforeEach
     void init(){
         service = AccountService.getInstance();
+        service.setPersistEnabled(false);
         service.clear();
         service.createAccount("Salary", 1000.0);
         accountList = service.getAccountList();
@@ -52,7 +53,7 @@ public class AccountServiceTest {
     void accountBalanceTest(){
         String id = accountList.get(0).getId();
         assertEquals(1000, service.getAccountById(id).getBalance());
-        service.updatesAccountBalance(id, 500.0);
+        service.updateAccountBalance(id, 500.0);
         assertEquals(500, service.getAccountById(id).getBalance());
     }
 

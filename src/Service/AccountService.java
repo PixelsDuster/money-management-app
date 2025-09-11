@@ -1,7 +1,6 @@
 package Service;
 
 import java.util.List;
-import java.util.LinkedList;
 import java.util.Iterator;
 
 import Model.Account;
@@ -9,9 +8,10 @@ import Model.Account;
 public class AccountService {
     private static AccountService service = null;
     private List<Account> accountsList;
+    private boolean persistEnabled = true;
 
     private AccountService(){
-        this.accountsList = new LinkedList<>();
+        this.accountsList = StorageService.getInstance().loadAccounts();
     }
 
     public static AccountService getInstance(){
@@ -22,7 +22,9 @@ public class AccountService {
     }
 
     public void createAccount(String name, Double balance){
-        this.accountsList.add(new Account(name, balance));
+        Account account = new Account(name, balance);
+        this.accountsList.add(account);
+        persist();
     }
 
     public List<Account> getAccountList(){
@@ -34,7 +36,6 @@ public class AccountService {
                     .filter(account -> account.getId().equals(accountId))
                     .findFirst()
                     .orElse(null);
-
     }
 
     public void updateAccountName(String accountId, String name){
@@ -42,14 +43,17 @@ public class AccountService {
             .filter(account -> account.getId().equals(accountId))
             .findFirst()
             .ifPresent(account -> account.setName(name));
+
+        persist();
     }
 
-    public void updatesAccountBalance(String accountId, Double balance){
+    public void updateAccountBalance(String accountId, Double balance){
         this.accountsList.stream()
             .filter(account -> account.getId().equals(accountId))
             .findFirst()
             .ifPresent(account -> account.setBalance(balance));
 
+        persist();
     }
 
     public void transfer(String fromAccountID, String toAccountID, Double amount){
@@ -58,6 +62,7 @@ public class AccountService {
         if(fromAccount != null && toAccount != null){
             fromAccount.setBalance(fromAccount.getBalance() - amount);
             toAccount.setBalance(toAccount.getBalance() + amount);
+            persist();
         }
     }
 
@@ -73,6 +78,8 @@ public class AccountService {
             .filter(account -> account.getId().equals(accountId))
             .findFirst()
             .ifPresent(account -> account.setBalance(account.getBalance() - amount));
+        
+        persist();
     }
 
     public void deposite(String accountId, Double amount){
@@ -80,6 +87,8 @@ public class AccountService {
             .filter(account -> account.getId().equals(accountId))
             .findFirst()
             .ifPresent(account -> account.setBalance(account.getBalance() + amount));
+
+        persist();
     }
 
     public void deleteAccount(String accountId){
@@ -88,6 +97,7 @@ public class AccountService {
             Account currentAccount = it.next();
             if(currentAccount.getId().equals(accountId)){
                 it.remove();
+                persist();
                 break;
             }
         }
@@ -95,6 +105,16 @@ public class AccountService {
 
     public void clear(){
         this.accountsList.clear();
+        persist();
     }
     
+    public void persist(){
+        if(persistEnabled){
+            StorageService.getInstance().saveAccounts(this.accountsList);
+        }
+    }
+
+    public void setPersistEnabled(boolean enabled){
+        this.persistEnabled = enabled;
+    }
 }

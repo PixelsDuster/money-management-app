@@ -2,7 +2,8 @@
     "java.project.sourcePaths": ["src", "Test"],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
-        "lib/**/*.jar"
+        "lib/**/*.jar",
+        "c:\\Program Files\\Java\\Gson\\gson-2.13.1.jar"
     ],
     "java.debug.settings.onBuildFailureProceed": true
 }

@@ -3,7 +3,6 @@ package Service;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.Iterator;
-import java.util.LinkedList;
 
 import Model.Transaction;
 import Model.TransactionType;
@@ -12,9 +11,10 @@ public class TransactionService {
     
     private static TransactionService service = null;
     private List<Transaction> transactionList;
+    private boolean persistEnabled = true;
     
     private TransactionService(){
-        this.transactionList = new LinkedList<>();
+        this.transactionList = StorageService.getInstance().loadTransactions();
     }
 
     public static TransactionService getInstance(){
@@ -37,7 +37,9 @@ public class TransactionService {
             throw new IllegalArgumentException("Invalid CategoryID: " + categoryId);
         }
 
-        this.transactionList.add(new Transaction(type, amount, categoryId, accountId, description));
+        Transaction transaction = new Transaction(type, amount, categoryId, accountId, description);
+        this.transactionList.add(transaction);
+        persist();
     }
 
     public List<Transaction> getTransactionList(){
@@ -78,6 +80,8 @@ public class TransactionService {
             .filter(transaction -> transaction.getId().equals(transactionId))
             .findFirst()
             .ifPresent(transaction -> transaction.setAmount(amount));
+
+        persist();
     }
 
     public void updateTransactionDescription(String transactionId, String description){
@@ -85,6 +89,8 @@ public class TransactionService {
             .filter(transaction -> transaction.getId().equals(transactionId))
             .findFirst()
             .ifPresent(transaction -> transaction.setDescription(description));
+
+        persist();
     }
 
     public void updateTransactionCategory(String transactionId, String categoryId){
@@ -96,6 +102,8 @@ public class TransactionService {
             .filter(transaction -> transaction.getId().equals(transactionId))
             .findFirst()
             .ifPresent(transaction -> transaction.setCategoryId(categoryId));
+
+        persist();
     }
 
     public void updateTransactionAccount(String transactionId, String accountId){
@@ -107,6 +115,8 @@ public class TransactionService {
             .filter(transaction -> transaction.getId().equals(transactionId))
             .findFirst()
             .ifPresent(transaction -> transaction.setAccountId(accountId));
+
+        persist();
     }
 
     public void deleteTransaction(String transactionId){
@@ -115,6 +125,7 @@ public class TransactionService {
             Transaction currentTransaction = it.next();
             if(currentTransaction.getId().equals(transactionId)){
                 it.remove();
+                persist();
                 break;
             }
         }
@@ -122,6 +133,17 @@ public class TransactionService {
 
     public void clear(){
         this.transactionList.clear();
+        persist();
+    }
+
+    public void persist(){
+        if(persistEnabled){
+            StorageService.getInstance().saveTransactions(transactionList);
+        }
+    }
+
+    public void setPersistEnabled(boolean enabled){
+        this.persistEnabled = enabled;
     }
 
 }

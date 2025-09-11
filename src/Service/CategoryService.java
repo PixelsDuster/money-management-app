@@ -2,7 +2,6 @@ package Service;
 
 import java.util.stream.Collectors;
 import java.util.List;
-import java.util.LinkedList;
 import java.util.Iterator;
 
 import Model.Category;
@@ -12,9 +11,10 @@ public class CategoryService {
  
     private static CategoryService service = null;
     private List<Category> categoryList;
+    private boolean persistEnabled = true;
 
     private CategoryService(){
-        this.categoryList = new LinkedList<>();
+        this.categoryList = StorageService.getInstance().loadCategories();
     }
 
     public static CategoryService getInstance(){
@@ -25,7 +25,9 @@ public class CategoryService {
     }
 
     public void createCategory(String name, TransactionType type){
-        this.categoryList.add(new Category(name, type));
+        Category category = new Category(name, type);
+        this.categoryList.add(category);
+        persist();
     }
 
     public List<Category> getCategoryList(){
@@ -50,6 +52,8 @@ public class CategoryService {
             .filter(category -> category.getId().equals(categoryId))
             .findFirst()
             .ifPresent(category -> category.setName(name));
+        
+        persist();
     }
 
     public void deleteCategory(String categoryId){
@@ -58,6 +62,7 @@ public class CategoryService {
             Category currentCategory = it.next();
             if(currentCategory.getId().equals(categoryId)){
                 it.remove();
+                persist();
                 break;
             }
         }
@@ -65,5 +70,16 @@ public class CategoryService {
 
     public void clear(){
         this.categoryList.clear();
+        persist();
+    }
+
+    public void persist(){
+        if(persistEnabled){
+            StorageService.getInstance().saveCategories(this.categoryList);
+        }
+    }
+
+    public void setPersistEnabled(boolean enabled){
+        this.persistEnabled = enabled;
     }
 }
