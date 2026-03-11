@@ -2,6 +2,8 @@ package Model;
 
 import java.time.LocalDateTime;
 
+import Service.AccountService;
+import Service.CategoryService;
 import Util.IdGenerator;
 
 public class Transaction {
@@ -22,7 +24,7 @@ public class Transaction {
         this.id = IdGenerator.generateID();
         this.type = type;
         this.amount = amount;
-        this.date = date;
+        this.date = date.withSecond(0).withNano(0);
         this.categoryId = categoryId;
         this.accountId = accountId;
         this.description = description;
@@ -70,5 +72,13 @@ public class Transaction {
 
     public void setDescription(String description){
         this.description = description;
+    }
+
+    public String getAccountName(){
+        return AccountService.getInstance().getAccountById(accountId).getName();
+    }
+
+    public String getCategoryName(){
+        return CategoryService.getInstance().getCategoryById(categoryId).getName();
     }
 }

@@ -27,18 +27,27 @@ public class SummaryService {
         return service;
     }
 
+    public double getMonthlyTotal(TransactionType type, int month, int year){
+        List<Transaction> transactions = transactionService.getTransactionByType(type);
+        return transactions.stream()
+                .filter(transaction -> transaction.getDate().getMonthValue() == month 
+                                    && transaction.getDate().getYear() == year)
+                .mapToDouble(transaction -> transaction.getAmount())
+                .sum();
+    }
+
     public double getTotalIncome(){
         List<Transaction> transactions = transactionService.getTransactionByType(TransactionType.INCOME);
         return transactions.stream()
-                    .mapToDouble(transaction -> transaction.getAmount())
-                    .sum();
+                .mapToDouble(transaction -> transaction.getAmount())
+                .sum();
     }
 
     public double getTotalExpenses(){
         List<Transaction> transactions = transactionService.getTransactionByType(TransactionType.EXPENSE);
         return transactions.stream()
-                    .mapToDouble(transaction -> transaction.getAmount())
-                    .sum();
+                .mapToDouble(transaction -> transaction.getAmount())
+                .sum();
     }
 
     public double getBalance(){
@@ -48,8 +57,8 @@ public class SummaryService {
     public double getTotalAmountByCategory(String categoryId){
         List<Transaction> transactions = transactionService.getTransactionByCategory(categoryId);
         return transactions.stream()
-                    .mapToDouble(transaction -> transaction.getAmount())
-                    .sum();
+                .mapToDouble(transaction -> transaction.getAmount())
+                .sum();
     }
 
     public List<Transaction> getTransactionsByDateRange(LocalDateTime start, LocalDateTime end){

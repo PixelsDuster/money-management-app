@@ -29,4 +29,9 @@ public class Category {
     public TransactionType getType(){
         return this.type;
     }
+
+    @Override
+    public String toString(){
+        return this.name; 
+    }
 }
