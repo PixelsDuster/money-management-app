@@ -49,7 +49,9 @@ public class TransactionView extends VBox{
 
         // Creating the Transactions list
         this.transactions = new TableView<>();
-        this.transactions.setPrefHeight(200);
+        this.transactions.setPrefHeight(300);
+        this.transactions.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+
         TableColumn<Transaction, Double> amountCol = new TableColumn<>("Amount");
         TableColumn<Transaction, String> dateCol = new TableColumn<>("Date");
         TableColumn<Transaction, String> descriptionCol = new TableColumn<>("Description");

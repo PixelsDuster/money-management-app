@@ -11,6 +11,7 @@ public class SideBarController {
     private final BorderPane mainLayout;
     private HomeView homeView;
     private HomeController homeController;
+    private CategoryView categoryView;
     
 
     public SideBarController(SideBar sideBar, BorderPane mainLayout){
@@ -42,12 +43,13 @@ public class SideBarController {
     }
 
     private void showCategories(){
-        // if(this.categoryView == null){
-        //     this.categoryView = new CategoryView();
-        //     new CategoryController(categoryView);
-        // }
-        // mainLayout.setCenter(categoryView);
+        if(this.categoryView == null){
+            this.categoryView = new CategoryView();
+            new CategoryController(categoryView);
+        }
+        mainLayout.setCenter(categoryView);
     }
+
     private void showAccounts(){}
     private void showCharts(){}
 

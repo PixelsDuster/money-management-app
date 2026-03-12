@@ -56,6 +56,15 @@ public class CategoryService {
         persist();
     }
 
+    public void updateCategoryType(String categoryId, TransactionType type){
+        this.categoryList.stream()
+            .filter(category -> category.getId().equals(categoryId))
+            .findFirst()
+            .ifPresent(category -> category.setType(type));
+
+        persist();
+    }
+
     public void deleteCategory(String categoryId){
         Iterator<Category> it = this.categoryList.iterator();
         while(it.hasNext()){

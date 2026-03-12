@@ -26,6 +26,10 @@ public class Category {
         return this.name;
     }
 
+    public void setType(TransactionType type){
+        this.type = type;
+    }
+
     public TransactionType getType(){
         return this.type;
     }
