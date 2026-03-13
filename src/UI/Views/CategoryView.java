@@ -51,7 +51,6 @@ public class CategoryView extends VBox {
         this.categories.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
 
         TableColumn<Category, String> nameCol = new TableColumn<>("Name");
-        nameCol.setMaxWidth(Double.MAX_VALUE);
         nameCol.setCellValueFactory(
             data -> new SimpleStringProperty(String.valueOf(data.getValue().getName()))
         );

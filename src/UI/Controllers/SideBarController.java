@@ -3,6 +3,7 @@ package UI.Controllers;
 import UI.Components.SideBar;
 import UI.Views.CategoryView;
 import UI.Views.HomeView;
+import UI.Views.AccountView;
 import javafx.scene.layout.BorderPane;
 
 public class SideBarController {
@@ -12,6 +13,7 @@ public class SideBarController {
     private HomeView homeView;
     private HomeController homeController;
     private CategoryView categoryView;
+    private AccountView accountView;
     
 
     public SideBarController(SideBar sideBar, BorderPane mainLayout){
@@ -50,7 +52,14 @@ public class SideBarController {
         mainLayout.setCenter(categoryView);
     }
 
-    private void showAccounts(){}
+    private void showAccounts(){
+        if(this.accountView == null){
+            this.accountView = new AccountView();
+            new AccountController(accountView);
+        }
+        mainLayout.setCenter(accountView);
+    }
+
     private void showCharts(){}
 
 }

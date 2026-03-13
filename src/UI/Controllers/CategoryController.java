@@ -45,13 +45,13 @@ public class CategoryController {
         this.categoryView.getSwitchButton().setText(
             currentType == TransactionType.EXPENSE ? "Income" : "Expense"
         );    
-        this.categoryView.switchLabel(currentType == TransactionType.EXPENSE ? "Expense" : "Income");
+        this.categoryView.switchLabel(currentType == TransactionType.EXPENSE ? "Expense Categories" : "Income Categories");
         
         loadCategories();
     }
 
     private void addCategory(){
-        Dialog<Category> categoryDialog = new CategoryDialog(this.currentType);
+        Dialog<Category> categoryDialog = new CategoryDialog();
         Optional<Category> result = categoryDialog.showAndWait();
         if(result.isPresent()){
             this.categoryService.createCategory(result.get().getName(), result.get().getType());

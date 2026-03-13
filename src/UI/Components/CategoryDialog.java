@@ -35,7 +35,7 @@ public class CategoryDialog extends Dialog<Category> {
     }
 
     // Add Mode
-    public CategoryDialog(TransactionType type){
+    public CategoryDialog(){
         super();
         this.setTitle("Add Category");
         this.category = null;
@@ -100,7 +100,7 @@ public class CategoryDialog extends Dialog<Category> {
 
         // Editing mode
         if(this.category != null){
-            this.nameField.setText(String.valueOf(this.category.getName()));
+            this.nameField.setText(this.category.getName());
             this.typeBox.setValue(
                 this.category.getType()
             );
