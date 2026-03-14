@@ -2,6 +2,7 @@ package UI.Controllers;
 
 import UI.Components.SideBar;
 import UI.Views.CategoryView;
+import UI.Views.ChartView;
 import UI.Views.HomeView;
 import UI.Views.AccountView;
 import javafx.scene.layout.BorderPane;
@@ -14,6 +15,7 @@ public class SideBarController {
     private HomeController homeController;
     private CategoryView categoryView;
     private AccountView accountView;
+    private ChartView chartView;
     
 
     public SideBarController(SideBar sideBar, BorderPane mainLayout){
@@ -60,6 +62,12 @@ public class SideBarController {
         mainLayout.setCenter(accountView);
     }
 
-    private void showCharts(){}
+    private void showCharts(){
+        if(this.chartView == null){
+            this.chartView = new ChartView();
+            new ChartController(chartView);
+        }
+        mainLayout.setCenter(chartView);
+    }
 
 }

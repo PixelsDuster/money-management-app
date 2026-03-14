@@ -94,3 +94,35 @@
 .table-view .table-row-cell:selected .text {
     -fx-fill: #043915;
 }
+
+
+.axis-label {
+    -fx-text-fill: #FFFD8F;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.axis .tick-label {
+    -fx-text-fill: white;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: rgba(255,255,255,0.15);
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: rgba(255,255,255,0.15);
+}
+
+.axis {
+    -fx-tick-label-fill: white;
+}
+
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #FFFD8F;
+}
+
+.default-color1.chart-bar {
+    -fx-bar-fill: #8FD694;
+}
