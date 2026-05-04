@@ -2,7 +2,7 @@
 GUI sketch.jpg
 
 Data/*.json
-screenshots/
 /bin/
 
 target/
+installer/

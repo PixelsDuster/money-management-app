@@ -29,84 +29,89 @@ This project focuses on **clean architecture, data management, and visualization
 ## 📂 Project Structure
 ```
 Project
-|--bin
 |--Data
 |  |--accounts.json
 |  |--categories.json
 |  |--transactions.json
-|--lib
+|--screenshots
 |--src
-|  |--Resources
-|  |  |--icon.png
-|  |  |--style.css
-|  |--Model
-|  |  |--Account.java
-|  |  |--Category.java
-|  |  |--Transaction.java
-|  |  |--TransactionType.java
-|  |--Service
-|  |  |--AccountService.java
-|  |  |--CategoryService.java
-|  |  |--StorageService.java
-|  |  |--SummaryService.java
-|  |  |--TransactionService.java
-|  |  |--VisualizationService.java
-|  |--UI
-|  |  |--MainUI.java
-|  |  |--Views
-|  |  |  |--HomeView.java
-|  |  |  |--CategoryView.java
-|  |  |  |--AccountView.java
-|  |  |  |--ChartView.java
-|  |  |  |--TransactionView.java
-|  |  |--Controllers
-|  |  |  |--HomeController.java
-|  |  |  |--CategoryController.java
-|  |  |  |--AccountController.java
-|  |  |  |--ChartController.java
-|  |  |  |--SideBarController.java
-|  |  |  |--TransationController.java
-|  |  |--Components
-|  |  |  |--SideBar.java
-|  |  |  |--TransactionDialog.java
-|  |  |  |--CategoryDiamog.java
-|  |  |  |--AccountDialog.java
-|  |  |  |--TransferDialog.java
-|  |--Util
-|  |  |--IdGenerator.java
-|  |--Main.java
-|--Test
-|  |--Model
-|  |  |--AccountTest.java
-|  |  |--CategoryTest.java
-|  |  |--TransactionTest.java
-|  |--Service
-|  |  |--AccountServiceTest.java
-|  |  |--CategoryServiceTest.java
-|  |  |--TransactionServiceTest.java
-|  |  |--StorageServiceTest.java
-|  |  |--SummaryServiceTest.java
+|  |--main
+|  |  |--java
+|  |  |  |--Model
+|  |  |  |  |--Account.java
+|  |  |  |  |--Category.java
+|  |  |  |  |--Transaction.java
+|  |  |  |  |--TransactionType.java
+|  |  |  |--Service
+|  |  |  |  |--AccountService.java
+|  |  |  |  |--CategoryService.java
+|  |  |  |  |--StorageService.java
+|  |  |  |  |--SummaryService.java
+|  |  |  |  |--TransactionService.java
+|  |  |  |  |--VisualizationService.java
+|  |  |  |--UI
+|  |  |  |  |--Components
+|  |  |  |  |  |--SideBar.java
+|  |  |  |  |  |--TransactionDialog.java
+|  |  |  |  |  |--CategoryDiamog.java
+|  |  |  |  |  |--AccountDialog.java
+|  |  |  |  |  |--TransferDialog.java
+|  |  |  |  |--Controllers
+|  |  |  |  |  |--HomeController.java
+|  |  |  |  |  |--CategoryController.java
+|  |  |  |  |  |--AccountController.java
+|  |  |  |  |  |--ChartController.java
+|  |  |  |  |  |--SideBarController.java
+|  |  |  |  |  |--TransationController.java
+|  |  |  |  |--Views
+|  |  |  |  |  |--HomeView.java
+|  |  |  |  |  |--CategoryView.java
+|  |  |  |  |  |--AccountView.java
+|  |  |  |  |  |--ChartView.java
+|  |  |  |  |  |--TransactionView.java
+|  |  |  |  |--MainUI.java
+|  |  |  |--Util
+|  |  |  |  |--IdGenerator.java
+|  |  |  |--Main.java
+|  |  |--resources
+|  |  |  |--icon.png
+|  |  |  |--style.css
+|  |--test
+|  |  |--java
+|  |  |  |--Model
+|  |  |  |  |--AccountTest.java
+|  |  |  |  |--CategoryTest.java
+|  |  |  |  |--TransactionTest.java
+|  |  |  |--Service
+|  |  |  |  |--AccountServiceTest.java
+|  |  |  |  |--CategoryServiceTest.java
+|  |  |  |  |--TransactionServiceTest.java
+|  |  |  |  |--StorageServiceTest.java
+|  |  |  |  |--SummaryServiceTest.java
 ```
 ---
 
 ## 🚀 Getting Started
 
 ### **Requirements**
-- Java **17+**
-- JavaFX SDK (properly configured)
-- IDE (IntelliJ, VS Code, Eclipse)
+- Java **21+**
+- Maven **3.6+**
 
 ---
 
-### **Run the Application**
-
-From your IDE:
-- Run `Main.java`
-
-Or via terminal (example):
+### Run the Application
 ```bash
-javac Main.java
-java Main
+mvn javafx:run
+```
+
+### Run Tests
+```bash
+mvn test
+```
+
+### Build a portable JAR
+```bash
+mvn package
 ```
 
 ---
@@ -154,15 +159,14 @@ java Main
 
 Location:
 ```
-/test
+src/test/java
 ```
 
 ---
 
 ## 🔧 Future Improvements
 
-- PostgreSQL database integration (replace JSON storage)
-- Docker support for database setup
+- Database integration (replace JSON storage)
 - Advanced analytics & charts
 - User authentication system
 - Data export/import (backup system)

@@ -26,7 +26,7 @@
     <!-- ── Dependencies ─────────────────────────────────────────────── -->
     <dependencies>
 
-        <!-- JavaFX — matches your javafx-sdk-21.0.6 -->
+        <!-- JavaFX -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -63,14 +63,14 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- Gson — replaces your C:\Program Files\Java\Gson\gson-2.13.1.jar -->
+        <!-- Gson -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.13.1</version>
         </dependency>
 
-        <!-- JUnit 5 — replaces the JAR in /lib -->
+        <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -112,26 +112,6 @@
                 <version>3.2.5</version>
             </plugin>
 
-            <!-- Fat JAR (includes all deps)  →  mvn package -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.3</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals><goal>shade</goal></goals>
-                        <configuration>
-                            <transformers>
-                                <transformer implementation=
-                                    "org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>${mainClass}</mainClass>
-                                </transformer>
-                            </transformers>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
 
         </plugins>
     </build>
