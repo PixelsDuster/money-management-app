@@ -8,7 +8,7 @@ public class Main extends Application{
 
     public void start(Stage window){
         window.setTitle("Money Management App");
-        window.getIcons().add(new Image(getClass().getResourceAsStream("/Resources/icon.png")));
+        window.getIcons().add(new Image(getClass().getResourceAsStream("/icon.png")));
         window.setWidth(700);
         window.setHeight(500);
         window.setResizable(false);
@@ -16,7 +16,7 @@ public class Main extends Application{
 
         Scene view = new Scene(MainUI.getMainLayout());
         view.getStylesheets().add(
-            getClass().getResource("/Resources/style.css").toExternalForm()
+            getClass().getResource("/style.css").toExternalForm()
         );
 
         window.setScene(view);

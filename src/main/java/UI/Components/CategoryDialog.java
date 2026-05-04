@@ -1,11 +1,13 @@
 package UI.Components;
 
-import Model.Account;
+import Model.Category;
+import Model.TransactionType;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -16,27 +18,27 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-public class AccountDialog extends Dialog<Account> {
+public class CategoryDialog extends Dialog<Category> {
     
+    private ComboBox<TransactionType> typeBox;
     private TextField nameField;
-    private TextField balanceField;
-    private Account account;
+    private Category category;
 
-    // Edit mode
-    public AccountDialog(Account account){
+    // Edit Mode
+    public CategoryDialog(Category category){
         super();
-        this.setTitle("Edit Account");
-        this.account = account;
+        this.setTitle("Edit Category");
+        this.category = category;
 
         buildUI();
         setResultConverter();
     }
 
-    // Add mode
-    public AccountDialog(){
+    // Add Mode
+    public CategoryDialog(){
         super();
-        this.setTitle("Add Account");
-        this.account = null;
+        this.setTitle("Add Category");
+        this.category = null;
 
         buildUI();
         setResultConverter();
@@ -47,12 +49,12 @@ public class AccountDialog extends Dialog<Account> {
         getDialogPane().setContent(pane);
 
         getDialogPane().getStylesheets().add(
-            getClass().getResource("/Resources/style.css").toExternalForm()
+            getClass().getResource("/style.css").toExternalForm()
         );
 
         Stage stage = (Stage) getDialogPane().getScene().getWindow();
         stage.getIcons().add(new Image(
-            getClass().getResourceAsStream("/Resources/icon.png")
+            getClass().getResourceAsStream("/icon.png")
         ));
 
         getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
@@ -66,20 +68,20 @@ public class AccountDialog extends Dialog<Account> {
             }
             private boolean validDialog(){
                 return !((nameField.getText().isEmpty()) ||
-                         (balanceField.getText().isEmpty()));
+                         (typeBox.getValue() == null));
             }
         });
     }
 
-    private void setResultConverter(){
+    public void setResultConverter(){
         setResultConverter(button -> {
             if(button == ButtonType.OK){
                 String name = nameField.getText();
-                Double balance = Double.parseDouble(balanceField.getText());
+                TransactionType type = typeBox.getValue();
 
-                return new Account(
+                return new Category(
                     name,
-                    balance
+                    type
                 );
             }
             return null;
@@ -89,25 +91,30 @@ public class AccountDialog extends Dialog<Account> {
     public Pane createGridPane(){
         VBox content = new VBox();
         Label nameLabel = new Label("Name");
-        Label balanceLabel = new Label("Balance");
+        Label typeLabel = new Label("Transaction Type");
         this.nameField = new TextField();
-        this.balanceField = new TextField();
-        
+        this.typeBox = new ComboBox<>();
+        this.typeBox.getItems().addAll(
+            TransactionType.values()
+        );
+
         // Editing mode
-        if(this.account != null){
-            this.nameField.setText(this.account.getName());
-            this.balanceField.setText(String.valueOf(this.account.getBalance()));
+        if(this.category != null){
+            this.nameField.setText(this.category.getName());
+            this.typeBox.setValue(
+                this.category.getType()
+            );
         }
 
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(10);
         grid.add(nameLabel, 0, 0);
-        grid.add(balanceLabel, 0, 1);
+        grid.add(typeLabel, 0, 1);
         grid.add(nameField, 1, 0);
         GridPane.setHgrow(this.nameField, Priority.ALWAYS);
-        grid.add(balanceField, 1, 1);
-        GridPane.setHgrow(this.balanceField, Priority.ALWAYS);
+        grid.add(typeBox, 1, 1);
+        GridPane.setHgrow(this.typeBox, Priority.ALWAYS);
 
         content.getChildren().add(grid);
         return content;

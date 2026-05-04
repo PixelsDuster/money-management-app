@@ -59,12 +59,12 @@ public class TransactionDialog extends Dialog<Transaction> {
         getDialogPane().setContent(pane);
 
         getDialogPane().getStylesheets().add(
-            getClass().getResource("/Resources/style.css").toExternalForm()
+            getClass().getResource("/style.css").toExternalForm()
         );
 
         Stage stage = (Stage) getDialogPane().getScene().getWindow();
         stage.getIcons().add(new Image(
-            getClass().getResourceAsStream("/Resources/icon.png")
+            getClass().getResourceAsStream("/icon.png")
         ));
 
         getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);

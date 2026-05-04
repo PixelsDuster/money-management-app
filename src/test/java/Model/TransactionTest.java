@@ -19,7 +19,7 @@ class TransactionTest {
     void init(){
         category = new Category("Groceries", TransactionType.EXPENSE);
         account = new Account("Salary", 1000.0);
-        now = LocalDateTime.now();
+        now = LocalDateTime.now().withSecond(0).withNano(0);
         transaction = new Transaction(TransactionType.EXPENSE, 50.0, now, category.getId(), account.getId(), "Bread + milk + water + cat food");
     }
 

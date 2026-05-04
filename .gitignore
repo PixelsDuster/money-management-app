@@ -1,6 +1,8 @@
-Structure.txt
-ToDos.txt
-GUI sketch.txt
+*.txt
 GUI sketch.jpg
 
+Data/*.json
+screenshots/
 /bin/
+
+target/
